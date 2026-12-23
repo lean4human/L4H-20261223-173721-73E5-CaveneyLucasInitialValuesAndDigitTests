@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-173721-73E5-CaveneyLucasInitialValuesAndDigitTests",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "705b7fb6e67ec7f093807858c778682ce9e4e4e706264197a076f9741dcf7c93",
+      "source": {
+        "revision": "dca951163e75ec9cd0ebe734d8ffa618f2a12785",
+        "path": "README.md",
+        "sha256": "ed44e6ab310d4204d8ccf5eca028526e9bde7c346b783e198d0a447ab2173d6a",
+        "authors": [
+          "Geoffrey Caveney"
+        ],
+        "locator": "Geoffrey Caveney, OEIS A399721, revision six, lines two to five and seven to fourteen. Initial values and eight examples of the step rule.",
+        "prior_credit": "Geoffrey Caveney gives the list and eight examples in A399721. His definitions of the two classes are A399305 and A399306. The greedy convention follows Casey Mongoven’s A130310. Amiram Eldar supplied its extended table."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $L_0=2$, $L_1=1$ and $L_{i+2}=L_{i+1}+L_i$. Write a positive integer $n$ as a sum of Lucas numbers by repeatedly subtracting the largest Lucas number at most the remainder. Its word $w(n)$ has a one in each chosen position $i$, counted from zero at the right, and zeros elsewhere, with no leading zeros. Thus $w(1)=10$ and $w(2)=1$.\n\nIf $w(n)$ ends in zero and deleting that last zero gives the greedy word $w(m)$ of a positive integer $m$, put $F(n)=m$. In every other case put $F(n)=2n$.\n\nThe list $F(1),\\ldots,F(69)$ is\n\n$(2,4,1,3,10,12,4,6,18,5,7,9)$\n\n$(26,8,10,32,34,11,13,40,12,14,46,48)$\n\n$(15,17,54,16,18,20,62,19,21,68,70,22)$\n\n$(24,76,23,25,27,84,26,28,90,92,29,31)$\n\n$(98,30,32,104,106,33,35,112,34,36,38,120)$\n\n$(37,39,126,128,40,42,134,41,43)$\n\nThe following eight tests specify which rule applies.\n\nRemoving the final zero from $w(1)=10$ gives $w(2)=1$, so $F(1)=2$. For $w(2)=1$, the last digit is one, so $F(2)=4$ by doubling. For $w(5)=1010$, the shortened word is invalid, so $F(5)=10$ by doubling. Removing the final zero from $w(12)=100010$ gives $w(9)=10001$, so $F(12)=9$. Removing the final zero from $w(14)=100100$ gives $w(8)=10010$, so $F(14)=8$. For $w(16)=101010$, the shortened word is invalid, so $F(16)=32$ by doubling. Removing the final zero from $w(19)=1000010$ gives $w(13)=100001$, so $F(19)=13$. For $w(23)=1001010$, the shortened word is invalid, so $F(23)=46$ by doubling.",
+          "title": "Initial values and digit tests for the Lucas–Collatz map",
+          "value": "The table tests the actual images and the validity of the shortened words, including examples where doubling is required."
+        },
+        "zh": {
+          "statement": "令 $L_0=2$，$L_1=1$，$L_{i+2}=L_{i+1}+L_i$。对正整数 $n$，每次从余数中减去不超过它的最大卢卡斯数，直到余数为零。最右边是第零位，往左依次为第一位、第二位等，选到 $L_i$ 就在第 $i$ 位写一，其余位写零，省略前导零。记所得数码串为 $w(n)$。例如 $w(1)=10$，$w(2)=1$。\n\n若 $w(n)$ 以零结尾，且删去末尾一个零后恰好得到某个正整数 $m$ 的贪心表示 $w(m)$，令 $F(n)=m$。其余情形令 $F(n)=2n$。\n\n按顺序列出 $F(1),\\ldots,F(69)$，得到\n\n$(2,4,1,3,10,12,4,6,18,5,7,9)$\n\n$(26,8,10,32,34,11,13,40,12,14,46,48)$\n\n$(15,17,54,16,18,20,62,19,21,68,70,22)$\n\n$(24,76,23,25,27,84,26,28,90,92,29,31)$\n\n$(98,30,32,104,106,33,35,112,34,36,38,120)$\n\n$(37,39,126,128,40,42,134,41,43)$\n\n以下八个例子给出所用的规则。\n\n从 $w(1)=10$ 删去末尾一个零得到 $w(2)=1$，故 $F(1)=2$。当 $w(2)=1$ 时，末位是一，故加倍得到 $F(2)=4$。当 $w(5)=1010$ 时，删零后不是贪心表示，故加倍得到 $F(5)=10$。从 $w(12)=100010$ 删去末尾一个零得到 $w(9)=10001$，故 $F(12)=9$。从 $w(14)=100100$ 删去末尾一个零得到 $w(8)=10010$，故 $F(14)=8$。当 $w(16)=101010$ 时，删零后不是贪心表示，故加倍得到 $F(16)=32$。从 $w(19)=1000010$ 删去末尾一个零得到 $w(13)=100001$，故 $F(19)=13$。当 $w(23)=1001010$ 时，删零后不是贪心表示，故加倍得到 $F(23)=46$。",
+          "title": "卢卡斯–科拉兹映射的前六十九个值和八个数码检验",
+          "value": "除了核对函数值，还要检查删零后所得数码串是否合法，包括必须改为加倍的例子。"
+        }
+      }
+    }
+  }
 }
